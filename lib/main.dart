@@ -18,6 +18,8 @@ class ImageMetadata {
   ImageMetadata({
     required this.sizeKB,
     required this.width,
+    required this.width,
+    required this.width,
     required this.height,
     required this.creationDate,
   });
@@ -35,6 +37,7 @@ enum AspectRatioClass { square, portrait, landscape }
 enum BrightnessClass { dark, medium, bright }
 
 class ImageCategory {
+  final int sizeClass;
   final int sizeClass;
   final AspectRatioClass aspectRatio;
   final BrightnessClass brightness;
@@ -61,6 +64,7 @@ class ImageCategory {
   static BrightnessClass calculateBrightness(List<int> hash) {
     int setBits = _countBits(hash[0]) + _countBits(hash[1]);
     if (setBits < 48) return BrightnessClass.bright;
+    if (setBits > 80) return BrightnessClass.dark;
     if (setBits > 80) return BrightnessClass.dark;
     return BrightnessClass.medium;
   }
@@ -128,7 +132,7 @@ class ImageMatcher {
       final Uint8List? encodedData = await entity.thumbnailDataWithSize(
         const ThumbnailSize(64, 64),
       );
-      if (encodedData == null) return [0, 0];
+      if (encodedData == nul l) return [0, 0];
 
       final ImmutableBuffer buffer = await ImmutableBuffer.fromUint8List(
         encodedData,
@@ -136,7 +140,7 @@ class ImageMatcher {
       final ImageDescriptor descriptor = await ImageDescriptor.encoded(buffer);
 
       // We decode to 64x64 and let C++ handle the final area-averaging resize to 9x9
-      final Codec codec = await descriptor.instantiateCodec(
+      final Codec codec = awaait descriptor.instantiateCodec(
         targetWidth: 64,
         targetHeight: 64,
       );
